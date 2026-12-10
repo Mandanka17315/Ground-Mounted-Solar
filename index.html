@@ -41,6 +41,7 @@
 :root.dark{color-scheme:dark;--bg:#0F1621;--panel:#172131;--panel2:#1B2738;--ink:#ECE7DE;--mute:#A3ACB8;--rule:#273347;--navy:#ECE7DE;--on-navy:#0F1621;--gold:#C9A46A;--gold-t:#D7B57E;--gold-soft:#2A2A22;--hover:#1F2C40;--ok:#8CCBA8;--err:#F0A193;--err-soft:#3A2224;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+@media(min-width:1101px){.pipe{grid-template-columns:repeat(9,minmax(104px,1fr));overflow-x:auto}.st{padding:18px 12px}.st .nm{font-size:13px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--gold-t);text-underline-offset:3px}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;color:var(--navy)}
@@ -96,7 +97,7 @@ label{display:block;font:600 12px/1.4 var(--sans);letter-spacing:.06em;text-tran
 .kpi{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:20px 20px 18px;box-shadow:var(--sh)}
 .kpi b{display:block;font:500 clamp(28px,3vw,38px)/1.05 var(--serif);color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .kpi span{display:block;margin-top:8px;color:var(--mute);font-size:14px}
-.pipe{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:var(--s3);background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.pipe{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:var(--s3);background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 .st{all:unset;box-sizing:border-box;cursor:pointer;padding:20px 16px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;transition:background .2s var(--ease)}
 .st:last-child{border-right:0}
 .st:hover{background:var(--hover)}
@@ -151,7 +152,7 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .sh h2{color:var(--navy)}
 .sh .t{flex:1 1 300px}.sh small{color:var(--mute);display:block;margin-top:6px;font-size:14px}
 
-.step{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:var(--s3) 24px 0}
+.step{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:var(--s3) 24px 0}
 .step div{padding:10px 8px 0 0;font-size:13px;color:var(--mute);border-top:3px solid var(--rule)}
 .step div.d{border-top-color:var(--gold);color:var(--ink)}
 .step div b{display:block;font-size:12px;letter-spacing:.04em;margin-bottom:2px}
@@ -203,7 +204,7 @@ legend{font:500 19px/1.3 var(--serif);color:var(--navy);padding-right:12px}
 .pc-dates{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--mute);margin:10px 0 0}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 24px;margin:14px 0 4px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .kv div{font-size:14px}.kv dt{font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.kv dd{margin:2px 0 0;overflow-wrap:anywhere}
-.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));counter-reset:f}
+.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));counter-reset:f}
 .flow li{position:relative;text-align:center;padding:0 4px;font-size:13px;color:var(--mute);counter-increment:f}
 .flow li::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:var(--rule)}
 .flow li:first-child::before{display:none}
@@ -236,7 +237,7 @@ legend{font:500 19px/1.3 var(--serif);color:var(--navy);padding-right:12px}
 .band:not([hidden]) .wrap>*:nth-child(2){animation-delay:40ms}.band:not([hidden]) .wrap>*:nth-child(3){animation-delay:80ms}.band:not([hidden]) .wrap>*:nth-child(4){animation-delay:120ms}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-@media(max-width:1100px){.pipe{grid-template-columns:repeat(4,minmax(0,1fr))}.st:nth-child(4n){border-right:0}.st:nth-child(-n+4){border-bottom:1px solid var(--rule)}.step{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}}
+@media(max-width:1100px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3n){border-right:0}.st:nth-child(-n+6){border-bottom:1px solid var(--rule)}.step{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.conn{margin-left:0}}
 @media(max-width:600px){
   .band{padding:var(--s4) 16px var(--s5)}
@@ -382,7 +383,7 @@ button.pri{background:var(--navy);border-color:var(--navy)}
     <button class="sm" id="reload" aria-label="Refresh from Google Sheets"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button></div>
 </div></header>
 <div class="shell">
-<aside class="side"><nav aria-label="Main"><ul><li><a href="#dashboard" data-v="dashboard" title="Dashboard"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg><span class="t">Dashboard</span></a></li><li><button type="button" class="grp" aria-expanded="true" title="Projects"><span class="l"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="t">Projects</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button><ul class="sublist"><li><a href="#projects" data-f="" data-v="projects"><span class="t">All projects</span></a></li><li><a href="#projects" data-f="2" ><span class="t">Office note pending</span></a></li><li><a href="#projects" data-f="3" ><span class="t">Approval pending</span></a></li><li><a href="#projects" data-f="4" ><span class="t">Inspection pending</span></a></li><li><a href="#projects" data-f="5" ><span class="t">Work completion pending</span></a></li><li><a href="#projects" data-f="6" ><span class="t">Commissioning pending</span></a></li><li><a href="#projects" data-f="7" ><span class="t">Commissioned</span></a></li></ul></li><li><a href="#letters" data-v="letters" title="Letters"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="t">Letters and estimate</span></a></li><li><a href="#new" data-v="new" title="New project"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="t">New project</span></a></li></ul><p class="sep">Google Drive</p><ul><li><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1GB_ehhFxZYInxE8-B8DpiCku7HjoOARVXx87v2Ax5jc/edit" title="Master sheet"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg><span class="t">Master sheet</span></a></li><li><a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1sTc-QFb6AzyDQBwEffOROnKEQZ3GZf1K" title="Drive folder"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span class="t">Project folders</span></a></li></ul></nav></aside><div class="side-scrim" id="scrim"></div>
+<aside class="side"><nav aria-label="Main"><ul><li><a href="#dashboard" data-v="dashboard" title="Dashboard"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg><span class="t">Dashboard</span></a></li><li><button type="button" class="grp" aria-expanded="true" title="Projects"><span class="l"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="t">Projects</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button><ul class="sublist"><li><a href="#projects" data-f="" data-v="projects"><span class="t">All projects</span></a></li><li><a href="#projects" data-f="2" ><span class="t">Office note pending</span></a></li><li><a href="#projects" data-f="3" ><span class="t">Approval pending</span></a></li><li><a href="#projects" data-f="4" ><span class="t">Inspection pending</span></a></li><li><a href="#projects" data-f="5" ><span class="t">Waiver pending</span></a></li><li><a href="#projects" data-f="6" ><span class="t">Work completion pending</span></a></li><li><a href="#projects" data-f="7" ><span class="t">Commissioning pending</span></a></li><li><a href="#projects" data-f="8" ><span class="t">Commissioned</span></a></li></ul></li><li><a href="#letters" data-v="letters" title="Letters"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="t">Letters and estimate</span></a></li><li><a href="#new" data-v="new" title="New project"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="t">New project</span></a></li></ul><p class="sep">Google Drive</p><ul><li><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1GB_ehhFxZYInxE8-B8DpiCku7HjoOARVXx87v2Ax5jc/edit" title="Master sheet"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg><span class="t">Master sheet</span></a></li><li><a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1sTc-QFb6AzyDQBwEffOROnKEQZ3GZf1K" title="Drive folder"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span class="t">Project folders</span></a></li></ul></nav></aside><div class="side-scrim" id="scrim"></div>
 <div class="mainc">
 <div id="banner"></div>
 
@@ -483,7 +484,8 @@ const STAGES=[
  {n:"Division proposal",d:"Dvn. Prop. Date.",t:v=>has(v,"Dvn. Prop. No."),nx:"Put up office note or proposal"},
  {n:"Office note / proposal",d:"Office Note Date",t:v=>has(v,"Office Note Date"),nx:"Issue approval"},
  {n:"Approved",d:"Approval Date",t:v=>has(v,"Approval No.")||has(v,"Approval Date"),nx:"Await inspection call"},
- {n:"Material inspection",d:"Inspection call by Agency",t:v=>has(v,"Inspection call by Agency")||inspFor(v["Sr. No."]).length>0,nx:"Await work completion"},
+ {n:"Material inspection",d:"Inspection call by Agency",t:v=>has(v,"Inspection call by Agency")||inspFor(v["Sr. No."]).length>0,nx:"Issue inspection waiver"},
+ {n:"Inspection waiver",d:"",t:v=>inspFor(v["Sr. No."]).some(i=>/waiver/i.test(i["Letter Type"])),nx:"Await work completion"},
  {n:"Work completed",d:"Work Completion Certificate Submision Letter by Division",t:v=>has(v,"Work Completion Certificate Submision Letter by Division")||/^wc/i.test(v["Project Status"]||''),nx:"Await commissioning"},
  {n:"Commissioned",d:"Project Commisioning Date",t:v=>has(v,"Project Commisioning Date")||/commission/i.test(v["Project Status"]||''),nx:"Done"}];
 const IDOCS={inspcall:"Inspection call order",waiver:"Inspection waiver"};
@@ -491,7 +493,7 @@ const DOCS=[
  {k:"proposal",n:"Proposal to CE (Project)",f:"Proposal",s:2,h:"Proposal forwarded to Corporate Office for approval."},
  {k:"officenote",n:"Office note",f:"Office Note",s:2,h:"Office note within Circle Office limit."},
  {k:"approval",n:"Approval letter",f:"Approval",s:3,h:"Approval to Executive Engineer, Division."},
-  {k:"wc",n:"Work completion certificate",f:"Work Completion",s:6,h:"Work completion report to CE (Project)."}];
+  {k:"wc",n:"Work completion certificate",f:"Work Completion",s:7,h:"Work completion report to CE (Project)."}];
 
 let mcp=null,dl=null,rows=[],cur=null,est=null,busy=false,insp=[],editId=null,rmId=null,startTab='det';
 const ICOLS=["Insp ID","Sr. No.","Name of Applicant","Inspection call by Agency","Description of Material","Quntity of Material","Inspection Location","Inspection Officer","Designation","Place of Working","Letter Type","Created"];
@@ -558,7 +560,7 @@ async function load(){
 
 async function loadInsp(){try{const p=await call(GS,'get_values',{spreadsheetId:SHEET,range:'INSPECTIONS!A1:L3000'});insp=((p&&p.values)||[]).slice(1).map((a,i)=>{const o={};ICOLS.forEach((c,j)=>o[c]=a[j]==null?'':String(a[j]));o._r=i+2;return o}).filter(o=>o["Insp ID"])}catch(e){toast('Inspections could not be loaded: '+errText(e,GS),6000)}}
 function skeleton(){$('#kpis').innerHTML=Array(6).fill('<div class="kpi" aria-hidden="true"><span class="sk big"></span><span class="sk" style="width:70%"></span></div>').join('');
- $('#pipe').innerHTML=Array(8).fill('<div class="st" aria-hidden="true"><span class="sk" style="width:50%"></span><span class="sk"></span><span class="sk big"></span></div>').join('');
+ $('#pipe').innerHTML=Array(9).fill('<div class="st" aria-hidden="true"><span class="sk" style="width:50%"></span><span class="sk"></span><span class="sk big"></span></div>').join('');
  $('#att').innerHTML=$('#divs').innerHTML=Array(4).fill('<span class="sk" style="margin:12px 0"></span>').join('');
  $('#tbl tbody').innerHTML=Array(6).fill('<tr aria-hidden="true"><td colspan="8"><span class="sk"></span></td></tr>').join('');$('#headline').textContent='Loading your projects…'}
 function render(){renderDash();renderList();if(!$('#v-letters').hidden&&!$('#sheet').classList.contains('open'))pickLetters();const h=location.hash;if(/^#project-\d+/.test(h)){const sr=h.slice(9);const v=rows.find(r=>r["Sr. No."]===sr);if(v&&(!cur||cur["Sr. No."]!==sr))openP(v)}}
@@ -567,20 +569,20 @@ function renderDash(){
  const act=rows.filter(v=>!/cancel/i.test(v["Project Status"]));
  const mw=a=>a.reduce((s,v)=>s+num(v["Plant Capacity in MW (AC)"]),0);
  const at=STAGES.map(()=>[]);act.forEach(v=>{const s=stageOf(v);if(s>=0)at[s].push(v)});
- const wc=at[6].length,com=at[7].length,prog=act.length-wc-com;
+ const wc=at[7].length,com=at[8].length,prog=act.length-wc-com;
  $('#headline').textContent=rows.length?`${prog} projects in progress, ${wc} at work completion, ${com} commissioned`:'Your projects will appear here once Google is connected';
- $('#kpis').innerHTML=[[rows.length,'Projects on register'],[fmt(mw(rows),2),'Total capacity, MW (AC)'],[prog,'In progress'],[at[4].length+at[5].length,'Approved, before completion'],[wc,'Work completed'],[com,'Commissioned']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#kpis').innerHTML=[[rows.length,'Projects on register'],[fmt(mw(rows),2),'Total capacity, MW (AC)'],[prog,'In progress'],[at[4].length+at[5].length+at[6].length,'Approved, before completion'],[wc,'Work completed'],[com,'Commissioned']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
  const mx=Math.max(1,...at.map(a=>a.length));
  $('#pipe').innerHTML=STAGES.map((s,i)=>`<button class="st" data-s="${i}"><span class="no">Step ${i+1}</span><span class="nm">${s.n}</span><span class="ct">${at[i].length}</span><span class="mw">${fmt(mw(at[i]),2)} MW</span><span class="bar"><i style="width:${at[i].length/mx*100}%"></i></span></button>`).join('');
- const lists=[[2,"Division proposal received, office note pending"],[3,"Office note done, approval pending"],[4,"Approved, inspection call awaited"],[5,"Inspected, work completion awaited"],[6,"Work completed, commissioning awaited"]];
- $('#att').innerHTML=lists.map(([s,t])=>{const a=at[s].slice().sort((x,y)=>num(x["Sr. No."])-num(y["Sr. No."]));return `<div class="grp"><h3><span>${t}</span><span>${a.length}</span></h3><ul>${a.slice(0,5).map(v=>`<li><a href="#project-${esc(v["Sr. No."])}">${esc(v["Sr. No."])}. ${esc(v["Name of Applicant"])}</a><small>${esc(v["Plant Capacity in MW (AC)"])} MW · ${esc(v["Division"])}</small></li>`).join('')||'<li class="msg">None</li>'}${a.length>5?`<li><a href="#projects" data-gs="${s}">Show all ${a.length}</a></li>`:''}</ul></div>`}).join('');
+ const lists=[[2,"Division proposal received, office note pending"],[3,"Office note done, approval pending"],[4,"Approved, inspection call awaited"],[5,"Inspected, waiver awaited"],[6,"Waiver issued, work completion awaited"],[7,"Work completed, commissioning awaited"]];
+ $('#att').innerHTML=lists.map(([s,t])=>{const a=at[s].slice().sort((x,y)=>num(x["Sr. No."])-num(y["Sr. No."]));return `<div class="grp"><h3><span>${t}</span><span>${a.length}</span></h3><ul>${a.slice(0,5).map(v=>`<li><a href="#project-${esc(v["Sr. No."])}">${esc(v["Name of Applicant"])}</a><small>${esc(v["Plant Capacity in MW (AC)"])} MW · ${esc(v["Division"])}</small></li>`).join('')||'<li class="msg">None</li>'}${a.length>5?`<li><a href="#projects" data-gs="${s}">Show all ${a.length}</a></li>`:''}</ul></div>`}).join('');
  const grp=(k,el)=>{const m={};rows.forEach(v=>{const d=(v[k]||'Not set').trim().replace(/\s+/g,' ');const key=d.toUpperCase();(m[key]=m[key]||{n:d,c:0,w:0});m[key].c++;m[key].w+=num(v["Plant Capacity in MW (AC)"])});const a=Object.values(m).sort((x,y)=>y.w-x.w);const mw2=Math.max(1,...a.map(x=>x.w));$(el).innerHTML=a.map(x=>`<div class="hrow"><span>${esc(x.n)}</span><span class="tr"><i style="width:${x.w/mw2*100}%"></i></span><span class="v">${x.c} · ${fmt(x.w,1)} MW</span></div>`).join('')};
  grp('Division','#divs');grp('Project Type','#types');
 }
 
-function chip(v){const s=stageOf(v);return `<span class="chip ${s>=6?'done':''}"><span class="pips">${STAGES.map((_,i)=>`<i class="${i<=s?'d':''}"></i>`).join('')}</span>${s>=0?esc(STAGES[s].n):'Not started'}</span>`}
+function chip(v){const s=stageOf(v);return `<span class="chip ${s>=7?'done':''}"><span class="pips">${STAGES.map((_,i)=>`<i class="${i<=s?'d':''}"></i>`).join('')}</span>${s>=0?esc(STAGES[s].n):'Not started'}</span>`}
 const pd=t=>{const m=String(t||'').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
-function stageNote(v,i){const sr=v["Sr. No."];if(i===5){const n=inspFor(sr).length;if(n>1)return `${n} inspections`;}
+function stageNote(v,i){const sr=v["Sr. No."];if(i===6){const w=inspFor(sr).filter(x=>/waiver/i.test(x["Letter Type"]));return w.length>1?w.length+' waivers':w.length?(w[0]["Inspection call by Agency"]||'Issued'):'Not recorded'}if(i===5){const n=inspFor(sr).length;if(n>1)return `${n} inspections`;}
  if(i===0&&has(v,"GEDA Application No.")&&!has(v,"GEDA Application Date"))return 'Registered';
  const d=v[STAGES[i].d]||'';return d.length>28?d.slice(0,28)+'…':d}
 function flowHTML(v){const s=stageOf(v);let last=null;for(let i=s;i>=0;i--){const d=pd(v[STAGES[i].d]);if(d){last=d;break}}
@@ -589,7 +591,7 @@ function flowHTML(v){const s=stageOf(v);let last=null;for(let i=s;i>=0;i--){cons
 let vmode='table';try{vmode=localStorage.getItem('gst_vmode')||'table'}catch(_){}
 function renderCards(a){const el=$('#cards');if(!el)return;const lim=60;
  el.innerHTML=a.length?a.slice(0,lim).map(v=>{const s=stageOf(v);const gs=groupOf(v);const kv=[["Project No.",v["Project No."]],["GEDA Application No.",v["GEDA Application No."]],["Capacity",has(v,"Plant Capacity in MW (AC)")?v["Plant Capacity in MW (AC)"]+' MW (AC)':''],["Project type",v["Project Type"]],["Developer / agency",v["Developer / Agency Name"]],["Provisional estimate",has(v,"Provisional Estimate Amount")?'Rs. '+fmt(num(v["Provisional Estimate Amount"]),0):''],["Total FQ amount",has(v,"Total FQ Amount")&&num(v["Total FQ Amount"])?'Rs. '+fmt(num(v["Total FQ Amount"]),0):''],["Location",[v.Village,v.Taluka,v.Distict].filter(Boolean).join(', ')],["Division / substation",[v.Division,v["Name of S/S."]].filter(Boolean).join(' · ')],["Group",gs.length>1?gs.map(x=>x["Sr. No."]).join(', '):'']].filter(x=>(x[1]||'').trim());
-  return `<article class="pcard"><div class="pc-top"><div><h3><a href="#project-${esc(v["Sr. No."])}">${esc(v["Sr. No."])}. ${esc(v["Name of Applicant"])}</a></h3><span class="st2">${s>=0?esc(STAGES[s].n):'Not started'}${s<7&&s>=0?' · next: '+esc(STAGES[s+1].n):''}</span></div>
+  return `<article class="pcard"><div class="pc-top"><div><h3><a href="#project-${esc(v["Sr. No."])}">${esc(v["Name of Applicant"])}</a></h3><span class="st2">${s>=0?esc(STAGES[s].n):'Not started'}${s<8&&s>=0?' · next: '+esc(STAGES[s+1].n):''}</span></div>
   <div class="pc-act"><button class="sm" data-open="${esc(v["Sr. No."])}">Open</button><button class="sm" data-lt="${esc(v["Sr. No."])}">Letters</button><button class="sm" data-est="${esc(v["Sr. No."])}">Estimate</button></div></div>
   <div class="pc-dates">${has(v,"GEDA Application Date")?`<span>Applied ${esc(v["GEDA Application Date"])}</span>`:''}${has(v,"Approval Date")?`<span>Approved ${esc(v["Approval Date"])}</span>`:''}${has(v,"Last Updated")?`<span>Updated ${esc(v["Last Updated"])}</span>`:''}</div>
   <dl class="kv">${kv.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>${flowHTML(v)}</article>`}).join('')+(a.length>lim?`<p class="msg">Showing ${lim} of ${a.length}. Use search or filters to narrow the list, or switch to Table.</p>`:''):`<p class="empty">${rows.length?'No projects match these filters.':'No projects loaded yet.'}</p>`;
@@ -603,14 +605,14 @@ function renderChips(){const c=[];const q=$('#q').value.trim(),fs=$('#fs'),fd=$(
  $('#chips').innerHTML=c.map(([k,t])=>`<span class="fchip">${esc(t)}<button type="button" data-clr="${k}" aria-label="Remove filter ${esc(t)}">&times;</button></span>`).join('');
  const sv=fs.value;$('#ptitle').textContent=sv===''?'All projects':(SUBT[sv]||STAGES[+sv].n);
  document.querySelectorAll('.side [data-f]').forEach(a=>a.classList.toggle('on',location.hash==='#projects'&&a.dataset.f===sv))}
-const SUBT={"2":"Office note pending","3":"Approval pending","4":"Inspection pending","5":"Work completion pending","6":"Commissioning pending","7":"Commissioned"};
+const SUBT={"2":"Office note pending","3":"Approval pending","4":"Inspection pending","5":"Waiver pending","6":"Work completion pending","7":"Commissioning pending","8":"Commissioned"};
 let srt={k:'sr',d:-1},pg=1,pp=25;try{pp=+localStorage.getItem('gst_pp')||25}catch(_){}
 const SK={sr:v=>num(v["Sr. No."]),app:v=>(v["Name of Applicant"]||'').toLowerCase(),geda:v=>{const d=pd(v["GEDA Application Date"]);return d?+d:0},div:v=>(v.Division||'').toUpperCase(),ss:v=>(v["Name of S/S."]||'').toUpperCase(),mw:v=>num(v["Plant Capacity in MW (AC)"]),st:v=>stageOf(v)};
 let lastA=[];
 function renderTable(a){if(a)lastA=a;a=lastA;const f=SK[srt.k];const b=a.slice().sort((x,y)=>{const p=f(x),q=f(y);return(p<q?-1:p>q?1:0)*srt.d||num(y["Sr. No."])-num(x["Sr. No."])});
  document.querySelectorAll('#tbl th[data-sort]').forEach(th=>{if(th.dataset.sort===srt.k)th.setAttribute('aria-sort',srt.d>0?'ascending':'descending');else th.removeAttribute('aria-sort')});
  const np=Math.max(1,Math.ceil(b.length/pp));if(pg>np)pg=np;const sl=b.slice((pg-1)*pp,pg*pp);
- $('#tbl tbody').innerHTML=sl.map(v=>{const s=stageOf(v);const sr=esc(v["Sr. No."]);const done=s>=7;
+ $('#tbl tbody').innerHTML=sl.map(v=>{const s=stageOf(v);const sr=esc(v["Sr. No."]);const done=s>=8;
   return `<tr data-sr="${sr}" tabindex="0"><td class="n">${sr}</td><td><a class="ap" href="#project-${sr}">${esc(v["Name of Applicant"])}</a><small>${esc(v.Village)}${has(v,'Taluka')?', '+esc(v.Taluka):''} · ${esc(v["Project Type"])}${has(v,'Group')?' · Group of '+groupOf(v).length:''}</small></td><td>${esc(v["GEDA Application No."])}<small>${esc(v["GEDA Application Date"])}</small></td><td>${esc(v.Division)}</td><td>${esc(v["Name of S/S."])}</td><td class="n">${esc(v["Plant Capacity in MW (AC)"])}</td><td><span class="s2l ${done?'done':''}"><b>${s>=0?esc(STAGES[s].n):'Not started'}</b><small>${done?'(Completed)':'('+esc(STAGES[s+1]?STAGES[s+1].n:'')+' pending)'}</small></span></td><td><div class="acts"><button class="v" data-open="${sr}">View</button><button data-lt="${sr}">Letters</button><button data-est="${sr}">Estimate</button></div></td></tr>`}).join('')||`<tr><td colspan="8" class="empty">${rows.length?'No projects match these filters.':'No projects loaded yet.'}</td></tr>`;
  const from=b.length?(pg-1)*pp+1:0,to=Math.min(b.length,pg*pp);const W=[];for(let i=1;i<=np;i++)if(i===1||i===np||Math.abs(i-pg)<=2)W.push(i);else if(W[W.length-1]!=='…')W.push('…');
  $('#pager').innerHTML=`<span>Showing ${from} to ${to} of ${b.length} entries</span><span class="pg"><button type="button" data-pg="${pg-1}" ${pg<=1?'disabled':''} aria-label="Previous page">&lsaquo;</button>${W.map(i=>i==='…'?'<span aria-hidden="true">…</span>':`<button type="button" data-pg="${i}" ${i===pg?'aria-current="page"':''}>${i}</button>`).join('')}<button type="button" data-pg="${pg+1}" ${pg>=np?'disabled':''} aria-label="Next page">&rsaquo;</button></span><span><label for="ppsel">Rows per page</label><select id="ppsel">${[10,25,50,100].map(n=>`<option ${n===pp?'selected':''}>${n}</option>`).join('')}</select></span>`}
@@ -704,7 +706,7 @@ async function buildXlsx(v,e){const z=await JSZip.loadAsync(window.TPL.estimate,
  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',compression:'DEFLATE'})}
 
 function openP(v){cur=v;est=estOf(leadOf(groupOf(v)));editId=null;rmId=null;const s=stageOf(v);
- $('#shin').innerHTML=`<div class="sh"><div class="t"><h2 id="sht">${esc(v["Sr. No."])}. ${esc(v["Name of Applicant"])}</h2><small>${esc(v["Plant Capacity in MW (AC)"])} MW (AC) · ${esc(v.Village)}, Ta. ${esc(v.Taluka)} · ${esc(v["Name of S/S."])} · ${esc(v.Division)} division${has(v,"Project No.")?' · '+esc(v["Project No."]):''}</small></div>
+ $('#shin').innerHTML=`<div class="sh"><div class="t"><h2 id="sht">${esc(v["Name of Applicant"])}</h2><small>${esc(v["Plant Capacity in MW (AC)"])} MW (AC) · ${esc(v.Village)}, Ta. ${esc(v.Taluka)} · ${esc(v["Name of S/S."])} · ${esc(v.Division)} division${has(v,"Project No.")?' · '+esc(v["Project No."]):''}</small></div>
   <button class="sm pri" id="psave">Save changes</button>${has(v,"Drive Folder ID")?`<a class="btn sm ghost" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/${encodeURIComponent(v["Drive Folder ID"])}">Drive folder</a>`:''}<button class="sm ghost" id="pclose" aria-label="Close project">Close</button></div>
  ${flowHTML(v)}
  <div class="tabs" role="tablist"><button role="tab" data-t="det" aria-selected="true">Details</button><button role="tab" data-t="doc" aria-selected="false">Letters and inspections</button><button role="tab" data-t="est" aria-selected="false">Estimate / technical sanction</button></div>
@@ -718,7 +720,7 @@ function tab(t){collect();document.querySelectorAll('.tabs button').forEach(b=>b
  if(t==='est')renderEst()}
 function groupBox(){const ms=groupOf(cur);const g=ms.length>1;const L=leadOf(ms);
  return `<fieldset><legend>Project group</legend><p class="msg" style="margin-top:0">${g?`This project is grouped with ${ms.length-1} other project${ms.length>2?'s':''}. All letters list every project in the group with the total capacity, and the group shares one estimate (kept on Sr. ${esc(L["Sr. No."])}).`:'Not in a group. Add another project to put them in one group: every letter for any of them will then list all of them.'}</p>
- ${g?`<ul style="margin:0 0 10px;padding-left:18px">${ms.map(x=>`<li style="margin:4px 0">${esc(x["Sr. No."])}. ${esc(x["Name of Applicant"])} · ${esc(x["Plant Capacity in MW (AC)"])} MW${x===L?' · estimate kept here':''} <button class="sm" data-grm="${esc(x["Sr. No."])}" style="min-height:32px;padding:2px 10px;margin-left:6px">Remove from group</button></li>`).join('')}</ul>`:''}
+ ${g?`<ul style="margin:0 0 10px;padding-left:18px">${ms.map(x=>`<li style="margin:4px 0">${esc(x["Name of Applicant"])} · ${esc(x["Plant Capacity in MW (AC)"])} MW${x===L?' · estimate kept here':''} <button class="sm" data-grm="${esc(x["Sr. No."])}" style="min-height:32px;padding:2px 10px;margin-left:6px">Remove from group</button></li>`).join('')}</ul>`:''}
  <div class="bar2"><div style="flex:1 1 260px"><label for="gadd">Add project to this group</label><input id="gadd" list="lpl" placeholder="Type Sr. No. or applicant name"></div><button class="sm pri" data-gadd="1" style="align-self:end">Add to group</button></div><p class="msg" id="gmsg"></p></fieldset>`}
 async function addGroup(){if(busy||!cur)return;const m=$('#gmsg');const t=$('#gadd').value.trim();const sr=(t.match(/^(\d+)/)||[])[1];const x=rows.find(r=>r["Sr. No."]===sr);
  if(!x||x===cur){m.className='msg err';m.textContent='Choose another project from the list.';return}
@@ -729,7 +731,7 @@ async function rmGroup(sr){if(busy||!cur)return;const key=cur.Group;const x=rows
  try{x.Group='';await saveRow(x);const left=rows.filter(r=>r.Group===key);if(left.length===1){left[0].Group='';await saveRow(left[0])}busy=false;tab('det');toast('Removed from group.')}catch(e){toast('Not saved. '+errText(e,GS),6000)}finally{busy=false}}
 function officers(){const m={};const add=(n,d,p)=>{n=(n||'').trim();if(!n)return;const k=n.toUpperCase();if(!m[k])m[k]={n,d:d||'',p:p||''}};insp.forEach(i=>add(i["Inspection Officer"],i.Designation,i["Place of Working"]));rows.forEach(v=>add(v["Inspection Officer"],v.Designation,v["Place of Working"]));return Object.values(m).sort((a,b)=>a.n.localeCompare(b.n))}
 function renderDocs(P){const v=cur;const list=inspFor(v["Sr. No."]);const ed=editId?insp.find(i=>i["Insp ID"]===editId)||{}:{};const of=officers();
- const gms=groupOf(v);P.innerHTML=`<h2 style="margin-bottom:6px">${esc(v["Sr. No."])}. ${esc(v["Name of Applicant"])}</h2>${gms.length>1?`<p class="banner" style="margin:6px 0 10px">In a group of ${gms.length}: ${esc(gms.map(x=>x["Sr. No."]+'. '+x["Name of Applicant"]).join(', '))}. Letters list all of them with total capacity ${esc(mergeMap(v).Plant_Capacity_in_MW_AC)} MW.</p>`:''}<p class="msg" style="margin-top:0">Each letter is filled from this project's saved details and stored as a Word file in the project's Drive folder, in a subfolder for its type. Blank fields are listed on each card so you can fill them on the Details tab first.</p>
+ const gms=groupOf(v);P.innerHTML=`<h2 style="margin-bottom:6px">${esc(v["Name of Applicant"])}</h2>${gms.length>1?`<p class="banner" style="margin:6px 0 10px">In a group of ${gms.length}: ${esc(gms.map(x=>x["Name of Applicant"]).join(', '))}. Letters list all of them with total capacity ${esc(mergeMap(v).Plant_Capacity_in_MW_AC)} MW.</p>`:''}<p class="msg" style="margin-top:0">Each letter is filled from this project's saved details and stored as a Word file in the project's Drive folder, in a subfolder for its type. Blank fields are listed on each card so you can fill them on the Details tab first.</p>
  <h3 class="sec">Stage letters</h3><div class="docs">${DOCS.map(d=>`<div class="doc" data-doc="${d.k}"><h3>${d.n}</h3><div class="s">${d.h} Saved to: ${d.f}</div><div class="miss" id="m-${d.k}"></div><div class="bar2"><button class="sm pri" data-act="drive">Save to Drive</button><button class="sm" data-act="dl">Download</button></div><div class="msg" id="r-${d.k}"></div></div>`).join('')}
   <div class="doc"><h3>Estimate / technical sanction</h3><div class="s">Excel sheet in the Estimate_Solex format, with quantities for this case. Saved to: Estimate</div><div class="bar2"><button class="sm pri" data-goest="1">Open estimate sheet</button></div></div></div>
  <h3 class="sec">Material inspections (${list.length})</h3><p class="msg" style="margin-top:0">Add one row per material offered for inspection. Each row can have a different engineer, and each gets its own Inspection Call and Inspection Waiver letter.</p>
