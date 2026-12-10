@@ -407,8 +407,8 @@ button.pri{background:var(--navy);border-color:var(--navy)}
   <header><h1 id="headline">Project pipeline, application to commissioning</h1><span class="eyebrow">Dashboard</span></header>
   <div class="kpis" id="kpis"></div>
   <div class="pipe" id="pipe"></div>
-  <div class="grid2" style="grid-template-columns:minmax(0,1fr)">
-    <section class="panel" aria-labelledby="h-att" hidden><h2 id="h-att">Needs action</h2><p class="msg">Projects waiting at each step, oldest Sr. No. first. Select a name to open it.</p><div class="att" id="att"></div></section>
+  <div class="grid2">
+    <section class="panel" aria-labelledby="h-att"><h2 id="h-att">Inspection pending</h2><p class="msg">Applications waiting for material inspection or inspection waiver. Select a name to open it.</p><div class="att" id="att"></div></section>
     <section class="panel" aria-labelledby="h-div"><h2 id="h-div">By division</h2><p class="msg">Projects and capacity (MW AC).</p><div id="divs"></div>
       <h2 class="sub">By project type</h2><div id="types"></div></section>
   </div>
@@ -595,8 +595,8 @@ function renderDash(){
  $('#kpis').innerHTML=[[rows.length,'Projects on register'],[fmt(mw(rows),2),'Total capacity, MW (AC)'],[prog,'In progress'],[at[4].length+at[5].length+at[6].length,'Approved, before completion'],[wc,'Work completed'],[com,'Commissioned']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
  const mx=Math.max(1,...at.map(a=>a.length));
  $('#pipe').innerHTML=STAGES.map((s,i)=>`<button class="st" data-s="${i}"><span class="no">Step ${i+1}</span><span class="nm">${s.n}</span><span class="ct">${at[i].length}</span><span class="mw">${fmt(mw(at[i]),2)} MW</span><span class="bar"><i style="width:${at[i].length/mx*100}%"></i></span></button>`).join('');
- const lists=[[2,"Division proposal received, office note pending"],[3,"Office note done, approval pending"],[4,"Approved, inspection call awaited"],[5,"Inspected, waiver awaited"],[6,"Waiver issued, work completion awaited"],[7,"Work completed, commissioning awaited"]];
- $('#att').innerHTML=lists.map(([s,t])=>{const a=at[s].slice().sort((x,y)=>num(x["Sr. No."])-num(y["Sr. No."]));return `<div class="grp"><h3><span>${t}</span><span>${a.length}</span></h3><ul>${a.slice(0,5).map(v=>`<li><a href="#project-${esc(v["Sr. No."])}">${esc(v["Name of Applicant"])}</a><small>${esc(v["Plant Capacity in MW (AC)"])} MW · ${esc(v["Division"])}</small></li>`).join('')||'<li class="msg">None</li>'}${a.length>5?`<li><a href="#projects" data-gs="${s}">Show all ${a.length}</a></li>`:''}</ul></div>`}).join('');
+ const lists=[[4,"Material inspection pending"],[5,"Inspection waiver pending"]];
+ $('#att').innerHTML=lists.map(([s,t])=>{const a=at[s].slice().sort((x,y)=>num(x["Sr. No."])-num(y["Sr. No."]));return `<div class="grp"><h3><span>${t}</span><span>${a.length}</span></h3><ul>${a.slice(0,10).map(v=>`<li><a href="#project-${esc(v["Sr. No."])}">${esc(v["Name of Applicant"])}</a><small>${esc(v["Plant Capacity in MW (AC)"])} MW · ${esc(v["Division"])}</small></li>`).join('')||'<li class="msg">None</li>'}${a.length>10?`<li><a href="#projects" data-gs="${s}">Show all ${a.length}</a></li>`:''}</ul></div>`}).join('');
  const grp=(k,el)=>{const m={};rows.forEach(v=>{const d=(v[k]||'Not set').trim().replace(/\s+/g,' ');const key=d.toUpperCase();(m[key]=m[key]||{n:d,c:0,w:0});m[key].c++;m[key].w+=num(v["Plant Capacity in MW (AC)"])});const a=Object.values(m).sort((x,y)=>y.w-x.w);const mw2=Math.max(1,...a.map(x=>x.w));$(el).innerHTML=a.map(x=>`<div class="hrow"><span>${esc(x.n)}</span><span class="tr"><i style="width:${x.w/mw2*100}%"></i></span><span class="v">${x.c} · ${fmt(x.w,1)} MW</span></div>`).join('')};
  grp('Division','#divs');grp('Project Type','#types');
 }
