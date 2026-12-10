@@ -15,30 +15,30 @@
    Type: Fraunces (display serif) for headings and big figures, Inter for body and UI, scale 1.25.
    Layout: 8px spacing, 1240px grid, hairline cards with soft layered shadow, 12px radius. */
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#F6F4EF,#0F1621);
-  --panel:light-dark(#FFFFFF,#172131);
-  --panel2:light-dark(#FBFAF7,#1B2738);
-  --ink:light-dark(#1A2230,#ECE7DE);
-  --mute:light-dark(#5B6472,#A3ACB8);
-  --rule:light-dark(#E4DFD5,#273347);
-  --navy:light-dark(#14233B,#ECE7DE);
-  --on-navy:light-dark(#FFFFFF,#0F1621);
-  --gold:light-dark(#A8834A,#C9A46A);
-  --gold-t:light-dark(#7E602F,#D7B57E);
-  --gold-soft:light-dark(#F3ECDF,#2A2A22);
-  --hover:light-dark(#F7F2E8,#1F2C40);
-  --ok:light-dark(#2E6B4F,#8CCBA8);
-  --err:light-dark(#A23B2C,#F0A193);
-  --err-soft:light-dark(#FBEDEA,#3A2224);
+  color-scheme:light;
+  --bg:#F6F4EF;
+  --panel:#FFFFFF;
+  --panel2:#FBFAF7;
+  --ink:#1A2230;
+  --mute:#5B6472;
+  --rule:#E4DFD5;
+  --navy:#14233B;
+  --on-navy:#FFFFFF;
+  --gold:#A8834A;
+  --gold-t:#7E602F;
+  --gold-soft:#F3ECDF;
+  --hover:#F7F2E8;
+  --ok:#2E6B4F;
+  --err:#A23B2C;
+  --err-soft:#FBEDEA;
   /* aliases kept for page script */
   --brick:var(--gold);--brick2:var(--hover);--sun:var(--gold);
   --r:12px;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;
-  --sh:0 1px 2px light-dark(rgba(20,35,59,.04),rgba(0,0,0,.3)),0 8px 24px light-dark(rgba(20,35,59,.06),rgba(0,0,0,.25));
+  --sh:0 1px 2px rgba(20,35,59,.04),0 8px 24px rgba(20,35,59,.06);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.dark{color-scheme:dark;--bg:#0F1621;--panel:#172131;--panel2:#1B2738;--ink:#ECE7DE;--mute:#A3ACB8;--rule:#273347;--navy:#ECE7DE;--on-navy:#0F1621;--gold:#C9A46A;--gold-t:#D7B57E;--gold-soft:#2A2A22;--hover:#1F2C40;--ok:#8CCBA8;--err:#F0A193;--err-soft:#3A2224;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -147,10 +147,10 @@ td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .sheet{position:fixed;inset:0;background:color-mix(in srgb,#0B1220 55%,transparent);display:none;z-index:20;overflow-y:auto;backdrop-filter:blur(2px)}
 .sheet.open{display:block;animation:fade .2s var(--ease)}
 .sheet .in{background:var(--bg);max-width:1120px;margin:4vh auto;border-radius:16px;min-height:90vh;padding:0 0 var(--s4);box-shadow:0 30px 80px rgba(0,0,0,.25);animation:rise .28s var(--ease)}
-.sh{position:sticky;top:0;z-index:2;background:light-dark(#14233B,#172131);color:#F2EEE6;padding:20px 24px;border-radius:16px 16px 0 0;display:flex;gap:12px;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
-.sh h2{color:#FFFFFF}
-.sh .t{flex:1 1 300px}.sh small{opacity:.8;display:block;margin-top:6px;font-size:14px}
-.sh button.pri{background:#C9A46A;border-color:#C9A46A;color:#14233B}
+.sh{position:sticky;top:0;z-index:2;background:var(--panel);color:var(--ink);border-top:4px solid var(--gold);padding:20px 24px;border-radius:16px 16px 0 0;display:flex;gap:12px;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.sh h2{color:var(--navy)}
+.sh .t{flex:1 1 300px}.sh small{color:var(--mute);display:block;margin-top:6px;font-size:14px}
+
 .step{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:var(--s3) 24px 0}
 .step div{padding:10px 8px 0 0;font-size:13px;color:var(--mute);border-top:3px solid var(--rule)}
 .step div.d{border-top-color:var(--gold);color:var(--ink)}
@@ -187,6 +187,44 @@ legend{font:500 19px/1.3 var(--serif);color:var(--navy);padding-right:12px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--on-navy);padding:12px 20px;border-radius:12px;z-index:40;max-width:92vw;display:none;box-shadow:var(--sh)}
 .toast.on{display:block;animation:rise .25s var(--ease)}
 
+/* Progress workflow: numbered stage line with dates, like a portal tracker */
+.viewtog{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--panel);margin-left:auto}
+.viewtog button{border:0;border-radius:999px;min-height:36px;padding:6px 14px;background:transparent;color:var(--mute);font-size:14px}
+.viewtog button[aria-pressed=true]{background:var(--navy);color:var(--on-navy)}
+.listhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:var(--s2)}
+.pcards{display:grid;gap:var(--s2)}
+.pcard{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--sh);padding:20px 24px;transition:border-color .2s var(--ease)}
+.pcard:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}
+.pc-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between}
+.pc-top h3{font:500 20px/1.25 var(--serif);color:var(--navy)}
+.pc-top h3 a{color:inherit;text-decoration:none}.pc-top h3 a:hover{color:var(--gold-t)}
+.pc-top .st2{display:block;margin-top:4px;font-size:14px;color:var(--gold-t);font-weight:600}
+.pc-act{display:flex;gap:8px;flex-wrap:wrap}
+.pc-dates{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 24px;margin:14px 0 4px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kv div{font-size:14px}.kv dt{font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.kv dd{margin:2px 0 0;overflow-wrap:anywhere}
+.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));counter-reset:f}
+.flow li{position:relative;text-align:center;padding:0 4px;font-size:13px;color:var(--mute);counter-increment:f}
+.flow li::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:var(--rule)}
+.flow li:first-child::before{display:none}
+.flow li.d::before,.flow li.n::before{background:var(--navy)}
+.flow .c{position:relative;z-index:1;width:32px;height:32px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--sans);background:var(--panel);border:2px solid var(--rule);color:var(--mute)}
+.flow .c::after{content:counter(f)}
+.flow li.d .c{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.flow li.d .c::after{content:"";width:12px;height:7px;border:2px solid currentColor;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.flow li.n .c{border-color:var(--gold);color:var(--gold-t);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent)}
+.flow b{display:block;font-weight:600;color:var(--ink);line-height:1.3}
+.flow li:not(.d) b{color:var(--mute)}
+.flow li.n b{color:var(--gold-t)}
+.flow small{display:block;margin-top:3px;font-size:12px;overflow-wrap:anywhere}
+.flow li.n small{color:var(--gold-t);font-weight:600}
+.pane .flow,.sheet .flow{margin:var(--s3) 24px 0}
+@media(prefers-reduced-motion:no-preference){.flow li.n .c{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--gold) 10%,transparent)}}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:0}.flow li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;text-align:left;padding:0 0 14px}
+ .flow li::before{left:15px;top:-14px;width:2px;height:calc(100% - 4px)}.flow .c{margin:0;grid-row:span 2}.flow b{align-self:center}.flow small{grid-column:2;margin-top:0}
+ .sheet .flow{margin:var(--s2) 12px 0}.pcard{padding:16px}}
+
 /* Loading skeletons */
 .sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--rule) 0%,var(--panel2) 50%,var(--rule) 100%);background-size:200% 100%;animation:shimmer 1.3s linear infinite;height:14px}
 .sk.big{height:34px;width:60%;margin-bottom:10px}
@@ -208,6 +246,118 @@ legend{font:500 19px/1.3 var(--serif);color:var(--navy);padding-right:12px}
   .step,.tabs,.pane{margin-left:10px;margin-right:10px}.pane{padding:var(--s2)}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.stack td:empty{display:none}
   .hrow{grid-template-columns:7em minmax(0,1fr) 6.5em}}
+
+/* ===== Portal layout (v7): white header, collapsible left menu, filter bar, gridline table ===== */
+:root{--bg:#F4F6F9;--panel:#FFFFFF;--panel2:#F8F9FA;--ink:#1F2933;--mute:#5F6B7A;--rule:#DEE2E6;--navy:#0B4F8C;--on-navy:#FFFFFF;
+ --gold:#D9822B;--gold-t:#A65A0B;--gold-soft:#FFF4E5;--hover:#F2FAFF;--ok:#1B7F3B;--err:#C2183A;--err-soft:#FDECEF;--r:6px;
+ --sh:0 1px 2px rgba(16,24,40,.05);--serif:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--sbw:248px}
+h1{font:600 22px/1.3 var(--sans);letter-spacing:0}
+h2{font:600 17px/1.3 var(--sans)}
+.top{position:sticky;top:0;z-index:15;background:#fff;backdrop-filter:none;border-bottom:1px solid var(--rule);padding:0 16px;height:64px;display:flex;align-items:center;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.top .wrap{max-width:none;width:100%;flex-wrap:nowrap;gap:12px}
+.mark{background:var(--navy);border-radius:8px}
+.brand{font:600 17px/1.15 var(--sans)}
+.brand small{letter-spacing:.04em;text-transform:none;font-size:12px}
+#menu{min-height:40px;width:40px;padding:0;border:0;background:transparent;border-radius:6px}
+#menu:hover{background:#ECEFF3}
+.conn .status{border-radius:4px}
+.conn button{border-radius:4px}
+.shell{display:grid;grid-template-columns:var(--sbw) minmax(0,1fr);min-height:calc(100vh - 64px);transition:grid-template-columns .2s var(--ease)}
+body.collapsed{--sbw:64px}
+.side{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;background:#fff;border-right:1px solid var(--rule);padding:12px 0;display:block}
+.side ul{list-style:none;margin:0;padding:0}
+.side a{display:flex;gap:12px;align-items:center;min-height:44px;padding:10px 20px;border-radius:0;color:#344054;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;border-left:3px solid transparent}
+.side a:hover{background:#ECEFF3;color:var(--ink)}
+.side a[aria-current=page]{background:var(--hover);color:var(--navy);border-left-color:var(--navy);font-weight:600}
+.side .sublist a{padding-left:50px;min-height:38px;font-size:14px;font-weight:400;color:var(--mute)}
+.side .sublist a.on{color:var(--navy);font-weight:600;background:var(--hover)}
+.side .grp{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 20px;border:0;border-radius:0;background:none;color:#344054;font:500 15px/1.2 var(--sans);border-left:3px solid transparent;gap:12px}
+.side .grp:hover{background:#ECEFF3;border-color:transparent}
+.side .grp .l{display:flex;gap:12px;align-items:center}
+.side .grp .chev{transition:transform .2s var(--ease)}
+.side .grp[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.side .grp[aria-expanded=false]+.sublist{display:none}
+.side .sep{margin:12px 20px 6px;font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#98A2B3}
+body.collapsed .side .t,body.collapsed .side .sep,body.collapsed .side .chev,body.collapsed .side .sublist{display:none}
+body.collapsed .side a,body.collapsed .side .grp{justify-content:center;padding-left:0;padding-right:0}
+.band{padding:24px 28px 48px}
+.wrap{max-width:1400px}
+.band>.wrap>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.band>.wrap>header .lede{flex-basis:100%;margin-top:4px;font-size:14px}
+.eyebrow{order:2;margin:0 0 0 auto;font:400 13px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--mute)}
+.eyebrow::before{content:"Home  /  ";white-space:pre;color:#98A2B3}
+#headline{font-size:22px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.kpi{border-radius:6px;padding:18px 18px 16px 72px;position:relative;min-height:88px;border-left:4px solid var(--c,#0B4F8C)}
+.kpi::before{content:"";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--c,#0B4F8C) 12%,#fff) center/20px no-repeat var(--ic)}
+.kpi b{font:700 26px/1.1 var(--sans);color:var(--ink)}
+.kpi span{margin-top:4px;font-size:13px}
+.kpi:nth-child(1){--c:#0B4F8C}.kpi:nth-child(2){--c:#0E7C86}.kpi:nth-child(3){--c:#D9822B}.kpi:nth-child(4){--c:#6941C6}.kpi:nth-child(5){--c:#1B7F3B}.kpi:nth-child(6){--c:#C2183A}
+.kpi{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E")}
+.pipe,.panel,.tablewrap,.pcard{border-radius:6px}
+.pipe{margin-top:16px}
+.st .ct{font:700 26px/1 var(--sans);color:var(--ink)}
+.st .no{color:var(--navy);letter-spacing:.06em}
+.st .bar i{background:var(--navy)}
+.panel h2{padding-bottom:10px;border-bottom:1px solid var(--rule);margin:-4px 0 0}
+.att .grp h3 span:last-child,.legend,legend,.sec,.tot .big,.est tr.p td,.pc-top h3{font-family:var(--sans);font-weight:600}
+.att .grp h3 span:last-child{display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 6px;border-radius:11px;background:var(--hover);color:var(--navy);font-size:13px}
+/* filter bar */
+.fbar{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px;margin:16px 0 12px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}
+.fbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.fbar>.wq{grid-column:span 2}.fbar>.bt{display:flex;gap:8px}.fbar>.bt button{flex:1}
+[hidden]{display:none!important}
+.fbar label{text-transform:none;letter-spacing:0;font-size:13px;color:#344054;font-weight:600}
+.fbar input,.fbar select{border-radius:4px;min-height:40px;padding:8px 10px;font-size:15px}
+.fbar button{border-radius:4px;min-height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips:empty{display:none}
+.fchip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:16px;background:#E8F1FB;color:var(--navy);font-size:13px;font-weight:500}
+.fchip button{min-height:22px;width:22px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;font-size:16px;line-height:1}
+.fchip button:hover{background:#D0E3F7}
+.listhead{justify-content:space-between}
+.viewtog,.viewtog button{border-radius:4px}
+/* gridline table */
+.tablewrap{box-shadow:none}
+#tbl{border-collapse:collapse}
+#tbl th,#tbl td{border:1px solid var(--rule);padding:10px 12px;font-size:14px;vertical-align:middle}
+#tbl th{background:#F8F9FA;color:#344054;font:600 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap}
+#tbl th[data-sort]{cursor:pointer;user-select:none}
+#tbl th[data-sort]:hover{background:#EEF1F4}
+#tbl th[data-sort]::after{content:"\2195";margin-left:6px;color:#98A2B3;font-size:12px}
+#tbl th[aria-sort=ascending]::after{content:"\2191";color:var(--navy)}
+#tbl th[aria-sort=descending]::after{content:"\2193";color:var(--navy)}
+#tbl tbody tr:nth-child(even) td{background:#FCFCFD}
+#tbl tbody tr:hover td{background:var(--hover)}
+#tbl td a.ap{color:var(--navy);font-weight:600;text-decoration:none}#tbl td a.ap:hover{text-decoration:underline}
+.s2l b{display:block;font-weight:600;color:var(--ink)}
+.s2l small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--gold-t)}
+.s2l.done small{color:var(--ok)}
+.acts{display:flex;gap:6px;flex-wrap:nowrap}
+.acts button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:4px}
+.acts .v{background:var(--navy);border-color:var(--navy);color:#fff}
+.pager{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid var(--rule);background:#fff;font-size:14px;color:var(--mute)}
+.pager .pg{display:flex;gap:4px;flex-wrap:wrap}
+.pager button{min-height:32px;min-width:32px;padding:4px 8px;border-radius:4px;font-size:13px}
+.pager button[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pager select{width:auto;min-height:32px;padding:4px 8px;border-radius:4px;font-size:13px}
+.pager label{display:inline;text-transform:none;letter-spacing:0;font-weight:400;font-size:14px;margin:0 6px 0 0}
+.sh{border-top:4px solid var(--navy)}
+button,.btn,input,select,textarea{border-radius:4px}
+button.pri{background:var(--navy);border-color:var(--navy)}
+.doc,.tot,.pane{border-radius:6px}
+.side-scrim{display:none}
+.side nav{display:block}.side a .ico,.side .grp .ico{display:block}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:64px;bottom:0;width:260px;z-index:14;transform:translateX(-100%);transition:transform .2s var(--ease);box-shadow:4px 0 16px rgba(0,0,0,.08)}
+ body.menu-open .side{transform:none}
+ body.menu-open .side-scrim{display:block;position:fixed;inset:64px 0 0;z-index:13;background:rgba(16,24,40,.3)}
+ body.collapsed .side .t,body.collapsed .side .sep,body.collapsed .side .chev{display:revert}
+ .conn .status #ctext{display:none}.brand small{display:none}.band{padding:16px 14px 40px}}
+@media(max-width:600px){.conn #theme{display:none}}
+:root.dark{--bg:#0F1621;--panel:#172131;--panel2:#1B2738;--ink:#E6EAF0;--mute:#A3ACB8;--rule:#2A3547;--navy:#8CB8E8;--on-navy:#0F1621;--hover:#1D2B40}
+:root.dark .top,:root.dark .side,:root.dark .fbar,:root.dark .pager{background:var(--panel)}
+:root.dark #tbl th{background:var(--panel2);color:var(--ink)}:root.dark #tbl tbody tr:nth-child(even) td{background:var(--panel)}
+:root.dark .side a,:root.dark .side .grp{color:var(--ink)}:root.dark .side a:hover,:root.dark .side .grp:hover{background:var(--hover)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -220,22 +370,25 @@ legend{font:500 19px/1.3 var(--serif);color:var(--navy);padding-right:12px}
   <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
 </svg>
 <header class="top"><div class="wrap">
+  <button id="menu" type="button" aria-label="Show or hide menu" aria-expanded="true"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   <a class="brand" href="#dashboard"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="6" r="3" fill="#C9A46A"/><path d="M3 20l3.5-8h14l-3.5 8z" fill="none" stroke="#F2EEE6" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.2 16h14M11 12l-1.8 8M16 12l-1.8 8" stroke="#F2EEE6" stroke-width="1.2"/></svg></span><span>Ground Mounted Solar<small>Grid connectivity tracker</small></span></a>
-  <nav aria-label="Main"><a href="#dashboard" data-v="dashboard"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg>Dashboard</a><a href="#projects" data-v="projects"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Projects</a><a href="#letters" data-v="letters"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>Letters</a><a href="#new" data-v="new"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>New project</a></nav>
   <div class="conn"><span class="status" role="status"><span class="dot" id="cdot"></span><span id="ctext">Connecting to Google…</span></span>
-    <a class="iconlink" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1GB_ehhFxZYInxE8-B8DpiCku7HjoOARVXx87v2Ax5jc/edit"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg>Master sheet</a>
-    <a class="iconlink" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1sTc-QFb6AzyDQBwEffOROnKEQZ3GZf1K"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>Drive folder</a>
     <button class="sm pri" id="signin">Sign in with Google</button>
+    <button class="sm" id="theme" aria-pressed="false" title="Switch between light and dark">Dark mode</button>
     <button class="sm" id="reload" aria-label="Refresh from Google Sheets"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button></div>
 </div></header>
+<div class="shell">
+<aside class="side"><nav aria-label="Main"><ul><li><a href="#dashboard" data-v="dashboard" title="Dashboard"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg><span class="t">Dashboard</span></a></li><li><button type="button" class="grp" aria-expanded="true" title="Projects"><span class="l"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="t">Projects</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button><ul class="sublist"><li><a href="#projects" data-f="" data-v="projects"><span class="t">All projects</span></a></li><li><a href="#projects" data-f="2" ><span class="t">Office note pending</span></a></li><li><a href="#projects" data-f="3" ><span class="t">Approval pending</span></a></li><li><a href="#projects" data-f="4" ><span class="t">Inspection pending</span></a></li><li><a href="#projects" data-f="5" ><span class="t">Work completion pending</span></a></li><li><a href="#projects" data-f="6" ><span class="t">Commissioning pending</span></a></li><li><a href="#projects" data-f="7" ><span class="t">Commissioned</span></a></li></ul></li><li><a href="#letters" data-v="letters" title="Letters"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="t">Letters and estimate</span></a></li><li><a href="#new" data-v="new" title="New project"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="t">New project</span></a></li></ul><p class="sep">Google Drive</p><ul><li><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1GB_ehhFxZYInxE8-B8DpiCku7HjoOARVXx87v2Ax5jc/edit" title="Master sheet"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg><span class="t">Master sheet</span></a></li><li><a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1sTc-QFb6AzyDQBwEffOROnKEQZ3GZf1K" title="Drive folder"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span class="t">Project folders</span></a></li></ul></nav></aside><div class="side-scrim" id="scrim"></div>
+<div class="mainc">
 <div id="banner"></div>
 
 <main>
 <section class="band" id="v-dashboard"><div class="wrap">
-  <header><span class="eyebrow">Pipeline overview</span><h1 id="headline">Project pipeline, application to commissioning</h1></header>
+  <header><h1 id="headline">Project pipeline, application to commissioning</h1><span class="eyebrow">Dashboard</span></header>
   <div class="kpis" id="kpis"></div>
   <div class="pipe" id="pipe"></div>
   <div class="grid2">
@@ -246,27 +399,33 @@ legend{font:500 19px/1.3 var(--serif);color:var(--navy);padding-right:12px}
 </div></section>
 
 <section class="band" id="v-projects" hidden><div class="wrap">
-  <header><span class="eyebrow">Register</span><h1>All projects</h1></header>
-  <div class="tools">
-    <div><label for="q">Search</label><input id="q" type="search" placeholder="Applicant, village, project no., GEDA no., substation"></div>
-    <div class="w-s"><label for="fs">Stage</label><select id="fs"></select></div>
-    <div class="w-s"><label for="fd">Division</label><select id="fd"></select></div>
+  <header><h1 id="ptitle">All projects</h1><span class="eyebrow">Projects</span></header>
+  <div class="fbar" role="search">
+    <div class="wq"><label for="q">Search</label><input id="q" type="search" placeholder="Applicant, village, project no., GEDA no., substation"></div>
+    <div><label for="fd">Division</label><select id="fd"></select></div>
+    <div><label for="fs">Stage</label><select id="fs"></select></div>
+    <div><label for="ff">Applied from</label><input id="ff" type="date"></div>
+    <div><label for="ft">Applied to</label><input id="ft" type="date"></div>
+    <div class="bt"><button type="button" class="pri" id="fgo">Filter</button><button type="button" id="fclr">Reset</button></div>
   </div>
-  <p class="msg" id="count"></p>
-  <div class="tablewrap scroll"><table class="stack" id="tbl"><thead><tr><th>Sr.</th><th>Applicant</th><th class="n">MW</th><th>Substation</th><th>Division</th><th>Stage</th><th>Next step</th><th>Letters</th></tr></thead><tbody></tbody></table></div>
+  <div class="chips" id="chips" aria-label="Active filters"></div>
+  <div class="listhead"><p class="msg" id="count"></p><div class="viewtog" role="group" aria-label="View"><button type="button" data-vw="table" aria-pressed="true">Table</button><button type="button" data-vw="cards" aria-pressed="false">Workflow cards</button></div></div>
+  <div class="pcards" id="cards"></div>
+  <div class="tablewrap scroll" id="tblwrap" hidden><table class="stack" id="tbl"><thead><tr><th data-sort="sr" class="n">Sr.</th><th data-sort="app">Applicant</th><th data-sort="geda">GEDA application</th><th data-sort="div">Division</th><th data-sort="ss">Substation</th><th data-sort="mw" class="n">MW (AC)</th><th data-sort="st">Status</th><th>Action</th></tr></thead><tbody></tbody></table><div class="pager" id="pager"></div></div>
 </div></section>
 
 <section class="band" id="v-letters" hidden><div class="wrap">
-  <header><span class="eyebrow">Documents</span><h1>Letters, inspections and estimate</h1><p class="lede">Choose a project to make its Proposal, Office Note, Approval, Inspection Call, Inspection Waiver and Work Completion letters, add material inspections, or open its estimate (technical sanction) sheet.</p></header>
+  <header><h1>Letters, inspections and estimate</h1><span class="eyebrow">Letters</span><p class="lede">Choose a project to make its Proposal, Office Note, Approval, Inspection Call, Inspection Waiver and Work Completion letters, add material inspections, or open its estimate (technical sanction) sheet.</p></header>
   <div class="tools"><div><label for="lp">Project</label><input id="lp" list="lpl" placeholder="Type Sr. No. or applicant name"><datalist id="lpl"></datalist></div></div>
   <div id="lwork" class="panel"><p class="empty">No project chosen yet. Pick one above to see its letters.</p></div>
 </div></section>
 
 <section class="band" id="v-new" hidden><div class="wrap">
-  <header><span class="eyebrow">New application</span><h1>New project entry</h1><p class="lede">Fields from the master sheet up to Name of S/S. Saving adds a row to the master sheet in Drive and creates the project's folder.</p></header>
+  <header><h1>New project entry</h1><span class="eyebrow">New project</span><p class="lede">Fields from the master sheet up to Name of S/S. Saving adds a row to the master sheet in Drive and creates the project's folder.</p></header>
   <form id="nf" class="panel newform"></form>
 </div></section>
 </main>
+</div></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="in" id="shin"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -420,16 +579,53 @@ function renderDash(){
 }
 
 function chip(v){const s=stageOf(v);return `<span class="chip ${s>=6?'done':''}"><span class="pips">${STAGES.map((_,i)=>`<i class="${i<=s?'d':''}"></i>`).join('')}</span>${s>=0?esc(STAGES[s].n):'Not started'}</span>`}
+const pd=t=>{const m=String(t||'').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+function stageNote(v,i){const sr=v["Sr. No."];if(i===5){const n=inspFor(sr).length;if(n>1)return `${n} inspections`;}
+ if(i===0&&has(v,"GEDA Application No.")&&!has(v,"GEDA Application Date"))return 'Registered';
+ const d=v[STAGES[i].d]||'';return d.length>28?d.slice(0,28)+'…':d}
+function flowHTML(v){const s=stageOf(v);let last=null;for(let i=s;i>=0;i--){const d=pd(v[STAGES[i].d]);if(d){last=d;break}}
+ const wait=last?Math.max(0,Math.round((Date.now()-last)/864e5)):null;
+ return `<ol class="flow" aria-label="Progress: ${s+1} of ${STAGES.length} steps done">${STAGES.map((x,i)=>{const c=i<=s?'d':i===s+1?'n':'';const note=i<=s?stageNote(v,i):i===s+1?(wait!=null?`Pending · ${wait} days`:'Pending'):'';return `<li class="${c}"${i===s+1?' aria-current="step"':''}><span class="c" aria-hidden="true"></span><b>${x.n}</b>${note?`<small>${esc(note)}</small>`:''}</li>`}).join('')}</ol>`}
+let vmode='table';try{vmode=localStorage.getItem('gst_vmode')||'table'}catch(_){}
+function renderCards(a){const el=$('#cards');if(!el)return;const lim=60;
+ el.innerHTML=a.length?a.slice(0,lim).map(v=>{const s=stageOf(v);const gs=groupOf(v);const kv=[["Project No.",v["Project No."]],["GEDA Application No.",v["GEDA Application No."]],["Capacity",has(v,"Plant Capacity in MW (AC)")?v["Plant Capacity in MW (AC)"]+' MW (AC)':''],["Project type",v["Project Type"]],["Developer / agency",v["Developer / Agency Name"]],["Provisional estimate",has(v,"Provisional Estimate Amount")?'Rs. '+fmt(num(v["Provisional Estimate Amount"]),0):''],["Total FQ amount",has(v,"Total FQ Amount")&&num(v["Total FQ Amount"])?'Rs. '+fmt(num(v["Total FQ Amount"]),0):''],["Location",[v.Village,v.Taluka,v.Distict].filter(Boolean).join(', ')],["Division / substation",[v.Division,v["Name of S/S."]].filter(Boolean).join(' · ')],["Group",gs.length>1?gs.map(x=>x["Sr. No."]).join(', '):'']].filter(x=>(x[1]||'').trim());
+  return `<article class="pcard"><div class="pc-top"><div><h3><a href="#project-${esc(v["Sr. No."])}">${esc(v["Sr. No."])}. ${esc(v["Name of Applicant"])}</a></h3><span class="st2">${s>=0?esc(STAGES[s].n):'Not started'}${s<7&&s>=0?' · next: '+esc(STAGES[s+1].n):''}</span></div>
+  <div class="pc-act"><button class="sm" data-open="${esc(v["Sr. No."])}">Open</button><button class="sm" data-lt="${esc(v["Sr. No."])}">Letters</button><button class="sm" data-est="${esc(v["Sr. No."])}">Estimate</button></div></div>
+  <div class="pc-dates">${has(v,"GEDA Application Date")?`<span>Applied ${esc(v["GEDA Application Date"])}</span>`:''}${has(v,"Approval Date")?`<span>Approved ${esc(v["Approval Date"])}</span>`:''}${has(v,"Last Updated")?`<span>Updated ${esc(v["Last Updated"])}</span>`:''}</div>
+  <dl class="kv">${kv.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>${flowHTML(v)}</article>`}).join('')+(a.length>lim?`<p class="msg">Showing ${lim} of ${a.length}. Use search or filters to narrow the list, or switch to Table.</p>`:''):`<p class="empty">${rows.length?'No projects match these filters.':'No projects loaded yet.'}</p>`;
+ el.hidden=vmode!=='cards';$('#tblwrap').hidden=vmode==='cards';document.querySelectorAll('[data-vw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===vmode))}
+const dv0=id=>{const x=$(id).value;if(!x)return null;const[y,m,d]=x.split('-');return new Date(+y,+m-1,+d)};
+function dateOk(v){const f=dv0('#ff'),t=dv0('#ft');if(!f&&!t)return true;const d=pd(v["GEDA Application Date"]);if(!d)return false;return(!f||d>=f)&&(!t||d<=t)}
+const fdt=x=>{const[y,m,d]=x.split('-');return d+'.'+m+'.'+y};
+function renderChips(){const c=[];const q=$('#q').value.trim(),fs=$('#fs'),fd=$('#fd');
+ if(q)c.push(['q','Search: '+q]);if(fd.value)c.push(['fd','Division: '+fd.value]);if(fs.value!=='')c.push(['fs','Stage: '+fs.options[fs.selectedIndex].text]);
+ if($('#ff').value)c.push(['ff','From '+fdt($('#ff').value)]);if($('#ft').value)c.push(['ft','To '+fdt($('#ft').value)]);
+ $('#chips').innerHTML=c.map(([k,t])=>`<span class="fchip">${esc(t)}<button type="button" data-clr="${k}" aria-label="Remove filter ${esc(t)}">&times;</button></span>`).join('');
+ const sv=fs.value;$('#ptitle').textContent=sv===''?'All projects':(SUBT[sv]||STAGES[+sv].n);
+ document.querySelectorAll('.side [data-f]').forEach(a=>a.classList.toggle('on',location.hash==='#projects'&&a.dataset.f===sv))}
+const SUBT={"2":"Office note pending","3":"Approval pending","4":"Inspection pending","5":"Work completion pending","6":"Commissioning pending","7":"Commissioned"};
+let srt={k:'sr',d:-1},pg=1,pp=25;try{pp=+localStorage.getItem('gst_pp')||25}catch(_){}
+const SK={sr:v=>num(v["Sr. No."]),app:v=>(v["Name of Applicant"]||'').toLowerCase(),geda:v=>{const d=pd(v["GEDA Application Date"]);return d?+d:0},div:v=>(v.Division||'').toUpperCase(),ss:v=>(v["Name of S/S."]||'').toUpperCase(),mw:v=>num(v["Plant Capacity in MW (AC)"]),st:v=>stageOf(v)};
+let lastA=[];
+function renderTable(a){if(a)lastA=a;a=lastA;const f=SK[srt.k];const b=a.slice().sort((x,y)=>{const p=f(x),q=f(y);return(p<q?-1:p>q?1:0)*srt.d||num(y["Sr. No."])-num(x["Sr. No."])});
+ document.querySelectorAll('#tbl th[data-sort]').forEach(th=>{if(th.dataset.sort===srt.k)th.setAttribute('aria-sort',srt.d>0?'ascending':'descending');else th.removeAttribute('aria-sort')});
+ const np=Math.max(1,Math.ceil(b.length/pp));if(pg>np)pg=np;const sl=b.slice((pg-1)*pp,pg*pp);
+ $('#tbl tbody').innerHTML=sl.map(v=>{const s=stageOf(v);const sr=esc(v["Sr. No."]);const done=s>=7;
+  return `<tr data-sr="${sr}" tabindex="0"><td class="n">${sr}</td><td><a class="ap" href="#project-${sr}">${esc(v["Name of Applicant"])}</a><small>${esc(v.Village)}${has(v,'Taluka')?', '+esc(v.Taluka):''} · ${esc(v["Project Type"])}${has(v,'Group')?' · Group of '+groupOf(v).length:''}</small></td><td>${esc(v["GEDA Application No."])}<small>${esc(v["GEDA Application Date"])}</small></td><td>${esc(v.Division)}</td><td>${esc(v["Name of S/S."])}</td><td class="n">${esc(v["Plant Capacity in MW (AC)"])}</td><td><span class="s2l ${done?'done':''}"><b>${s>=0?esc(STAGES[s].n):'Not started'}</b><small>${done?'(Completed)':'('+esc(STAGES[s+1]?STAGES[s+1].n:'')+' pending)'}</small></span></td><td><div class="acts"><button class="v" data-open="${sr}">View</button><button data-lt="${sr}">Letters</button><button data-est="${sr}">Estimate</button></div></td></tr>`}).join('')||`<tr><td colspan="8" class="empty">${rows.length?'No projects match these filters.':'No projects loaded yet.'}</td></tr>`;
+ const from=b.length?(pg-1)*pp+1:0,to=Math.min(b.length,pg*pp);const W=[];for(let i=1;i<=np;i++)if(i===1||i===np||Math.abs(i-pg)<=2)W.push(i);else if(W[W.length-1]!=='…')W.push('…');
+ $('#pager').innerHTML=`<span>Showing ${from} to ${to} of ${b.length} entries</span><span class="pg"><button type="button" data-pg="${pg-1}" ${pg<=1?'disabled':''} aria-label="Previous page">&lsaquo;</button>${W.map(i=>i==='…'?'<span aria-hidden="true">…</span>':`<button type="button" data-pg="${i}" ${i===pg?'aria-current="page"':''}>${i}</button>`).join('')}<button type="button" data-pg="${pg+1}" ${pg>=np?'disabled':''} aria-label="Next page">&rsaquo;</button></span><span><label for="ppsel">Rows per page</label><select id="ppsel">${[10,25,50,100].map(n=>`<option ${n===pp?'selected':''}>${n}</option>`).join('')}</select></span>`}
+
 function renderList(){
  const fs=$('#fs'),fd=$('#fd');
  if(!fs.options.length){fs.innerHTML='<option value="">All stages</option>'+STAGES.map((s,i)=>`<option value="${i}">${i+1}. ${s.n}</option>`).join('')}
  const divs=[...new Set(rows.map(v=>(v.Division||'').trim().toUpperCase()).filter(Boolean))].sort();const dsel=fd.value;
  fd.innerHTML='<option value="">All divisions</option>'+divs.map(d=>`<option ${d===dsel?'selected':''}>${esc(d)}</option>`).join('');
  const q=$('#q').value.trim().toLowerCase(),sv=fs.value,dv=fd.value;
- const a=rows.filter(v=>(sv===''||stageOf(v)===+sv)&&(dv===''||(v.Division||'').trim().toUpperCase()===dv)&&(!q||["Name of Applicant","Village","Taluka","Project No.","GEDA Application No.","Name of S/S.","Developer / Agency Name","Sr. No."].some(k=>(v[k]||'').toLowerCase().includes(q)))).sort((x,y)=>num(y["Sr. No."])-num(x["Sr. No."]));
+ const a=rows.filter(v=>(sv===''||stageOf(v)===+sv)&&(dv===''||(v.Division||'').trim().toUpperCase()===dv)&&(!q||["Name of Applicant","Village","Taluka","Project No.","GEDA Application No.","Name of S/S.","Developer / Agency Name","Sr. No."].some(k=>(v[k]||'').toLowerCase().includes(q)))).filter(dateOk).sort((x,y)=>num(y["Sr. No."])-num(x["Sr. No."]));renderChips();
  $('#lpl').innerHTML=rows.slice().sort((x,y)=>num(y["Sr. No."])-num(x["Sr. No."])).map(v=>`<option value="${esc(v["Sr. No."]+' - '+v["Name of Applicant"])}">`).join('');
  $('#count').textContent=`${a.length} of ${rows.length} projects`;
- $('#tbl tbody').innerHTML=a.map(v=>{const s=stageOf(v);return `<tr data-sr="${esc(v["Sr. No."])}" tabindex="0"><td>${esc(v["Sr. No."])}</td><td><b>${esc(v["Name of Applicant"])}</b><small>${esc(v.Village)}, ${esc(v.Taluka)} · ${esc(v["Project Type"])}${has(v,'Group')?' · Group of '+groupOf(v).length:''}</small></td><td class="n">${esc(v["Plant Capacity in MW (AC)"])}</td><td>${esc(v["Name of S/S."])}</td><td>${esc(v.Division)}</td><td>${chip(v)}</td><td>${s>=0?esc(STAGES[s].nx):''}</td><td><button class="sm" data-lt="${esc(v["Sr. No."])}">Letters</button></td></tr>`}).join('')||`<tr><td colspan="8" class="empty">${rows.length?'No projects match.':'No projects loaded yet.'}</td></tr>`;
+ renderCards(a);
+ renderTable(a);
 }
 
 function field(k,v,pre){const id=pre+COLS.indexOf(k);const val=v[k]||'';const lab=`<label for="${id}" class="${REQ.has(k)&&pre==='n'?'req':''}">${esc(k)}${DATEF.has(k)?' (dd.mm.yyyy)':''}</label>`;let inp;
@@ -510,7 +706,7 @@ async function buildXlsx(v,e){const z=await JSZip.loadAsync(window.TPL.estimate,
 function openP(v){cur=v;est=estOf(leadOf(groupOf(v)));editId=null;rmId=null;const s=stageOf(v);
  $('#shin').innerHTML=`<div class="sh"><div class="t"><h2 id="sht">${esc(v["Sr. No."])}. ${esc(v["Name of Applicant"])}</h2><small>${esc(v["Plant Capacity in MW (AC)"])} MW (AC) · ${esc(v.Village)}, Ta. ${esc(v.Taluka)} · ${esc(v["Name of S/S."])} · ${esc(v.Division)} division${has(v,"Project No.")?' · '+esc(v["Project No."]):''}</small></div>
   <button class="sm pri" id="psave">Save changes</button>${has(v,"Drive Folder ID")?`<a class="btn sm ghost" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/${encodeURIComponent(v["Drive Folder ID"])}">Drive folder</a>`:''}<button class="sm ghost" id="pclose" aria-label="Close project">Close</button></div>
- <div class="step">${STAGES.map((x,i)=>`<div class="${i<=s?'d':''}"><b>${x.n}</b>${esc(v[x.d]||'')}</div>`).join('')}</div>
+ ${flowHTML(v)}
  <div class="tabs" role="tablist"><button role="tab" data-t="det" aria-selected="true">Details</button><button role="tab" data-t="doc" aria-selected="false">Letters and inspections</button><button role="tab" data-t="est" aria-selected="false">Estimate / technical sanction</button></div>
  <div class="pane" id="pane"></div><p class="msg" id="pmsg" style="margin:10px 20px"></p>`;
  $('#sheet').classList.add('open');document.body.style.overflow='hidden';tab(startTab);startTab='det'}
@@ -599,15 +795,33 @@ async function doEst(act){const r=$('#emsg');r.className='msg';r.textContent='Pr
  }catch(e){r.className='msg err';r.textContent=errText(e,GD)}}
 async function save(fname,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 
-function show(vw){['dashboard','projects','letters','new'].forEach(x=>$('#v-'+x).hidden=x!==vw);document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===vw)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function show(vw){document.body.classList.remove('menu-open');['dashboard','projects','letters','new'].forEach(x=>$('#v-'+x).hidden=x!==vw);document.querySelectorAll('nav a[data-v]').forEach(a=>{if(a.dataset.v===vw&&!(vw==='projects'&&$('#fs').value!==''))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function route(){const h=location.hash||'#dashboard';if(/^#project-/.test(h)){show('projects');const sr=h.slice(9);const v=rows.find(r=>r["Sr. No."]===sr);if(v)openP(v);return}
  if($('#sheet').classList.contains('open'))closeP();const vw=['#projects','#new','#letters'].includes(h)?h.slice(1):'dashboard';show(vw);if(vw==='letters')pickLetters()}
 
 renderNew();renderList();renderDash();route();
 window.addEventListener('hashchange',route);
+{const th=$('#theme');const ap=d=>{document.documentElement.classList.toggle('dark',d);th.textContent=d?'Light mode':'Dark mode';th.setAttribute('aria-pressed',d)};let d0=false;try{d0=localStorage.getItem('gst_theme')==='dark'}catch(_){}ap(d0);
+ th.addEventListener('click',()=>{const d=!document.documentElement.classList.contains('dark');ap(d);try{localStorage.setItem('gst_theme',d?'dark':'light')}catch(_){}})}
+$('#menu').addEventListener('click',()=>{if(matchMedia('(max-width:900px)').matches){document.body.classList.toggle('menu-open')}else{const c=document.body.classList.toggle('collapsed');$('#menu').setAttribute('aria-expanded',!c);try{localStorage.setItem('gst_side',c?'c':'o')}catch(_){}}});
+try{if(localStorage.getItem('gst_side')==='c'){document.body.classList.add('collapsed');$('#menu').setAttribute('aria-expanded','false')}}catch(_){}
+$('#scrim').addEventListener('click',()=>document.body.classList.remove('menu-open'));
+document.querySelector('.side .grp').addEventListener('click',e=>{const b=e.currentTarget;if(document.body.classList.contains('collapsed')){location.hash='#projects';return}b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+document.querySelectorAll('.side [data-f]').forEach(a=>a.addEventListener('click',()=>{$('#fs').value=a.dataset.f;$('#q').value='';$('#fd').value='';$('#ff').value='';$('#ft').value='';pg=1;renderList();setTimeout(()=>{show('projects');renderChips()},0)}));
+$('#fgo').addEventListener('click',()=>{pg=1;renderList()});
+$('#ff').addEventListener('change',()=>{pg=1;renderList()});$('#ft').addEventListener('change',()=>{pg=1;renderList()});
+$('#fclr').addEventListener('click',()=>{['#q','#fs','#fd','#ff','#ft'].forEach(i=>$(i).value='');pg=1;renderList();show('projects')});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;$('#'+b.dataset.clr).value='';pg=1;renderList();show('projects')});
+$('#tbl thead').addEventListener('click',e=>{const th=e.target.closest('th[data-sort]');if(!th)return;const k=th.dataset.sort;srt=srt.k===k?{k,d:-srt.d}:{k,d:k==='app'||k==='div'||k==='ss'?1:-1};pg=1;renderTable()});
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;pg=+b.dataset.pg;renderTable();$('#tblwrap').scrollIntoView({block:'start',behavior:'smooth'})});
+$('#pager').addEventListener('change',e=>{if(e.target.id==='ppsel'){pp=+e.target.value;pg=1;try{localStorage.setItem('gst_pp',pp)}catch(_){}renderTable()}});
 $('#reload').addEventListener('click',()=>mcp?load():signIn());
-$('#q').addEventListener('input',renderList);$('#fs').addEventListener('change',renderList);$('#fd').addEventListener('change',renderList);
-$('#tbl').addEventListener('click',e=>{const lb=e.target.closest('[data-lt]');if(lb){e.stopPropagation();startTab='doc';const v=rows.find(r=>r["Sr. No."]===lb.dataset.lt);if(location.hash==='#project-'+lb.dataset.lt&&v)openP(v);else location.hash='#project-'+lb.dataset.lt;return}const tr=e.target.closest('tr[data-sr]');if(tr)location.hash='#project-'+tr.dataset.sr});
+$('#q').addEventListener('input',()=>{pg=1;renderList()});$('#fs').addEventListener('change',()=>{pg=1;renderList()});$('#fd').addEventListener('change',()=>{pg=1;renderList()});
+const goP=(sr,t)=>{startTab=t;const v=rows.find(r=>r["Sr. No."]===sr);if(location.hash==='#project-'+sr&&v)openP(v);else location.hash='#project-'+sr};
+$('#v-projects').addEventListener('click',e=>{const b=e.target.closest('[data-lt],[data-open],[data-est],[data-vw]');if(!b)return;
+ if(b.dataset.vw){vmode=b.dataset.vw;try{localStorage.setItem('gst_vmode',vmode)}catch(_){}renderList();return}
+ e.stopPropagation();goP(b.dataset.lt||b.dataset.open||b.dataset.est,b.dataset.lt?'doc':b.dataset.est?'est':'det')});
+$('#tbl').addEventListener('click',e=>{if(e.target.closest('button,a,select'))return;const tr=e.target.closest('tr[data-sr]');if(tr)location.hash='#project-'+tr.dataset.sr});
 $('#tbl').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-sr]');if(tr&&e.key==='Enter')location.hash='#project-'+tr.dataset.sr});
 $('#pipe').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){$('#fs').value=b.dataset.s;$('#q').value='';$('#fd').value='';renderList();location.hash='#projects'}});
 $('#att').addEventListener('click',e=>{const a=e.target.closest('[data-gs]');if(a){$('#fs').value=a.dataset.gs;renderList()}});
