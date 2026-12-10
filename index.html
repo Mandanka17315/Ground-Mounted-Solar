@@ -365,6 +365,15 @@ button.pri{background:var(--navy);border-color:var(--navy)}
 .mrow{display:grid;grid-template-columns:28px minmax(0,1fr) 160px 40px;gap:8px;align-items:center;margin-top:8px}
 .mrow .mn{font-weight:600;color:var(--mute);text-align:center}.mrow button{min-height:40px;padding:0;font-size:18px}
 @media(max-width:600px){.mrow{grid-template-columns:24px minmax(0,1fr) 90px 36px}}
+@media(max-width:600px){
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;margin-top:12px}
+ .kpi{padding:10px 10px 10px 12px;min-height:0;border-left-width:3px}.kpi::before{display:none}
+ .kpi b{font-size:20px}.kpi span{font-size:12px;line-height:1.3;margin-top:2px}
+ .pipe{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .st{padding:10px 8px;gap:3px}.st:nth-child(n){border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}.st:nth-child(3n){border-right:0}
+ .st .no{font-size:10px}.st .nm{font-size:11.5px;min-height:2.6em}.st .ct{font-size:20px}.st .mw{font-size:11px}
+ #headline{font-size:18px}.panel{padding:14px}.hrow{grid-template-columns:7em minmax(0,1fr) 6.5em;font-size:13px}
+ .att li{font-size:14px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -854,6 +863,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ix]');if(b
  const a=e.target.closest('[data-iadd]');if(a){const lt=document.querySelector('#iform [data-ik="Letter Type"]');if(lt){lt.value=a.dataset.iadd==='waiver'?'Inspection waiver':'Inspection call';syncWaiver()}const f=document.querySelector('#iform [data-ik]');if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus({preventScroll:true})}}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-madd]')){const w=$('#mats');if(!w)return;w.insertAdjacentHTML('beforeend',mrow({d:'',q:''},w.children.length));w.lastElementChild.querySelector('input').focus();return}
  const rb=e.target.closest('[data-mrm]');if(rb){const w=$('#mats');rb.closest('.mrow').remove();if(!w.children.length)w.insertAdjacentHTML('beforeend',mrow({d:'',q:''},0));[...w.children].forEach((r,j)=>r.querySelector('.mn').textContent=j+1)}});
+const autoCollapse=()=>{if(matchMedia('(max-width:900px)').matches||document.body.classList.contains('collapsed'))return;document.body.classList.add('collapsed');$('#menu').setAttribute('aria-expanded','false')};
+document.querySelector('.mainc').addEventListener('pointerdown',autoCollapse);
+document.querySelectorAll('.side a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(autoCollapse,0)));
 $('#reload').addEventListener('click',()=>mcp?load():signIn());
 $('#q').addEventListener('input',()=>{pg=1;renderList()});$('#fs').addEventListener('change',()=>{pg=1;renderList()});$('#fd').addEventListener('change',()=>{pg=1;renderList()});
 const goP=(sr,t)=>{startTab=t;const v=rows.find(r=>r["Sr. No."]===sr);if(location.hash==='#project-'+sr&&v)openP(v);else location.hash='#project-'+sr};
