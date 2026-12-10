@@ -407,8 +407,8 @@ button.pri{background:var(--navy);border-color:var(--navy)}
   <header><h1 id="headline">Project pipeline, application to commissioning</h1><span class="eyebrow">Dashboard</span></header>
   <div class="kpis" id="kpis"></div>
   <div class="pipe" id="pipe"></div>
-  <div class="grid2">
-    <section class="panel" aria-labelledby="h-att"><h2 id="h-att">Needs action</h2><p class="msg">Projects waiting at each step, oldest Sr. No. first. Select a name to open it.</p><div class="att" id="att"></div></section>
+  <div class="grid2" style="grid-template-columns:minmax(0,1fr)">
+    <section class="panel" aria-labelledby="h-att" hidden><h2 id="h-att">Needs action</h2><p class="msg">Projects waiting at each step, oldest Sr. No. first. Select a name to open it.</p><div class="att" id="att"></div></section>
     <section class="panel" aria-labelledby="h-div"><h2 id="h-div">By division</h2><p class="msg">Projects and capacity (MW AC).</p><div id="divs"></div>
       <h2 class="sub">By project type</h2><div id="types"></div></section>
   </div>
