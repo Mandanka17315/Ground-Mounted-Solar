@@ -445,6 +445,8 @@ button.pri{background:var(--navy);border-color:var(--navy)}
 
 <section class="band" id="v-new" hidden><div class="wrap">
   <header><h1>New project entry</h1><span class="eyebrow">New project</span><p class="lede">Fields from the master sheet up to Name of S/S. Saving adds a row to the master sheet in Drive and creates the project's folder.</p></header>
+  <div class="panel newform" style="margin:16px 0"><h2>Fill from Akshay Urja Setu register</h2><p class="msg">Choose the register Excel file (.xlsx). The project's details are filled into the form below; check them, add anything missing, then press Save project.</p>
+   <div class="bar2"><label class="btn sm pri upbtn">Choose register file<input type="file" id="regfile" accept=".xlsx" hidden></label><span class="msg" id="regmsg"></span></div><div id="regpick"></div></div>
   <form id="nf" class="panel newform"></form>
 </div></section>
 </main>
@@ -798,6 +800,30 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('[data-lcancel]')){locEdit=null;renderLocs();return}
  const sv=t.closest('[data-lsave]');if(sv){const r=+sv.dataset.lsave;if(!mcp){toast(SIGNMSG);return}try{await call(GS,'update_values',{spreadsheetId:SHEET,range:`LOCATIONS!A${r}:B${r}`,values:[[$('#le-c').value.trim(),$('#le-a').value.trim().replace(/\s*\n\s*/g,', ')]]});locEdit=null;await loadLocs();renderLocs();toast('Location updated.')}catch(err){toast(errText(err,GS),6000)}return}
  const rm=t.closest('[data-lrm]');if(rm){const r=+rm.dataset.lrm;if(locRm!==r){locRm=r;renderLocs();return}if(!mcp){toast(SIGNMSG);return}try{await call(GS,'update_values',{spreadsheetId:SHEET,range:`LOCATIONS!A${r}:C${r}`,values:[['','','']]});locRm=null;await loadLocs();renderLocs();toast('Location removed.')}catch(err){toast(errText(err,GS),6000)}}});
+const REGMAP=[[/applicant\s*name/i,"Name of Applicant"],[/developer/i,"Developer / Agency Name"],[/^project\s*no/i,"Project No."],[/^project\s*type/i,"Project Type"],[/capacity\s*in\s*mw/i,"Plant Capacity in MW (AC)"],[/^village$/i,"Village"],[/^taluka$/i,"Taluka"],[/^district$/i,"Distict"],[/division/i,"Division"],[/substation|s\/s/i,"Name of S/S."],[/registration\s*date/i,"GEDA Application Date"],[/^issue\s*date$/i,"Provisional Estimate Date"],[/^amt/i,"Provisional Estimate Amount"],[/^payment\s*date$/i,"Provisional Estimate Paid Receipt Date"],[/contact/i,"Authorised Contact Number"],[/e-?mail/i,"Email ID"],[/application\s*no/i,"GEDA Application No."]];
+let regRows=[];
+const xd=n=>{const d=new Date(Math.round((n-25569)*864e5));return String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+d.getUTCFullYear()};
+async function readRegister(file){const z=await JSZip.loadAsync(await file.arrayBuffer());const P=x=>new DOMParser().parseFromString(x,'application/xml');
+ const ss=z.file('xl/sharedStrings.xml')?[...P(await z.file('xl/sharedStrings.xml').async('string')).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+ const wb=P(await z.file('xl/workbook.xml').async('string'));const rel=P(await z.file('xl/_rels/workbook.xml.rels').async('string'));
+ const sh=wb.getElementsByTagName('sheet')[0];const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+ const tgt=[...rel.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid).getAttribute('Target').replace(/^\/?(xl\/)?/,'');
+ const doc=P(await z.file('xl/'+tgt).async('string'));const grid={};
+ for(const c of doc.getElementsByTagName('c')){const ref=c.getAttribute('r');const m=ref.match(/^([A-Z]+)(\d+)$/);let col=0;for(const ch of m[1])col=col*26+ch.charCodeAt(0)-64;const t=c.getAttribute('t');const v=c.getElementsByTagName('v')[0];let val='';
+  if(t==='s'&&v)val=ss[+v.textContent]||'';else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(v)val=v.textContent;
+  (grid[+m[2]]=grid[+m[2]]||{})[col]={val,num:!t||t==='n'}}
+ const rn=Object.keys(grid).map(Number).sort((a,b)=>a-b);const H=rn.find(r=>Object.values(grid[r]).some(x=>/applicant\s*name/i.test(x.val)));if(!H)throw new Error('Could not find the header row (Applicant Name) in this file.');
+ const cols=new Set([...Object.keys(grid[H]),...Object.keys(grid[H+1]||{})].map(Number));const lab={};cols.forEach(c=>{const sub=((grid[H+1]||{})[c]||{}).val||'';const top=(grid[H][c]||{}).val||'';lab[c]=(sub||top).trim()});
+ const map={};Object.entries(lab).forEach(([c,l])=>{const hit=REGMAP.find(([re])=>re.test(l));if(hit&&!Object.values(map).includes(hit[1]))map[c]=hit[1]});
+ const out=[];for(const r of rn.filter(r=>r>H+1)){const row=grid[r];const o={};Object.entries(map).forEach(([c,k])=>{const x=row[c];if(!x||x.val==='')return;let v=x.val;if(x.num&&DATEF.has(k)&&+v>20000)v=xd(+v);else if(x.num&&/^\d+\.0+$/.test(v))v=v.replace(/\.0+$/,'');o[k]=String(v).trim()});if(o["Name of Applicant"])out.push(o)}
+ return out}
+function fillNew(o){Object.entries(o).forEach(([k,v])=>{const el=document.querySelector(`#nf [data-k="${CSS.escape(k)}"]`);if(el){el.value=v;el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2500)}});
+ const dup=rows.find(r=>o["Project No."]&&r["Project No."]===o["Project No."]);const m=$('#regmsg');m.className=dup?'msg err':'msg ok';m.textContent=dup?`Filled. Note: Project No. ${o["Project No."]} is already in the master sheet as Sr. ${dup["Sr. No."]}.`:`Filled ${Object.keys(o).length} fields for ${o["Name of Applicant"]}. Check the form and press Save project.`;$('#nf').scrollIntoView({block:'start',behavior:'smooth'})}
+document.addEventListener('change',async e=>{if(e.target.id!=='regfile'||!e.target.files.length)return;const f=e.target.files[0];e.target.value='';const m=$('#regmsg');m.className='msg';m.textContent='Reading…';$('#regpick').innerHTML='';
+ try{regRows=await readRegister(f);if(!regRows.length)throw new Error('No project rows found below the header.');
+  if(regRows.length===1)fillNew(regRows[0]);else{m.textContent=`${regRows.length} projects found. Choose one to fill the form.`;$('#regpick').innerHTML=`<div class="bar2" style="flex-wrap:wrap">${regRows.map((o,i)=>{const dup=rows.some(r=>o["Project No."]&&r["Project No."]===o["Project No."]);return `<button type="button" class="sm" data-regi="${i}">${esc(o["Name of Applicant"])}${o["Project No."]?' · '+esc(o["Project No."]):''}${dup?' (already in sheet)':''}</button>`}).join('')}</div>`}
+ }catch(err){m.className='msg err';m.textContent='Could not read this file: '+(err.message||err)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-regi]');if(b)fillNew(regRows[+b.dataset.regi])});
 function groupBox(){const ms=groupOf(cur);const g=ms.length>1;const L=leadOf(ms);
  return `<fieldset><legend>Project group</legend><p class="msg" style="margin-top:0">${g?`This project is grouped with ${ms.length-1} other project${ms.length>2?'s':''}. All letters list every project in the group with the total capacity, and the group shares one estimate (kept on Sr. ${esc(L["Sr. No."])}).`:'Not in a group. Add another project to put them in one group: every letter for any of them will then list all of them.'}</p>
  ${g?`<ul style="margin:0 0 10px;padding-left:18px">${ms.map(x=>`<li style="margin:4px 0">${esc(x["Name of Applicant"])} · ${esc(x["Plant Capacity in MW (AC)"])} MW${x===L?' · estimate kept here':''} <button class="sm" data-grm="${esc(x["Sr. No."])}" style="min-height:32px;padding:2px 10px;margin-left:6px">Remove from group</button></li>`).join('')}</ul>`:''}
